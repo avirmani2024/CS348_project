@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Database (read-only){% endblock %}
+{% block body %}
+  <h1>SQLite database (read-only)</h1>
+  <p class="muted">Live view of <code>{{ db_path }}</code>. Shows up to {{ row_cap }} rows per table. Use this during demos to prove the UI matches what is stored.</p>
+  <p class="muted">This page is available when the app runs in <strong>debug</strong> mode or when the environment variable <code>SHOW_DATABASE=1</code> is set.</p>
+
+  {% for t in tables %}
+    <h2>{{ t.name }} <span class="muted">({{ t.count }} row{% if t.count != 1 %}s{% endif %})</span></h2>
+    {% if t.truncated %}
+      <p class="muted">Showing first {{ row_cap }} rows only.</p>
+    {% endif %}
+    {% if t.rows %}
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              {% for col in t.columns %}
+                <th>{{ col }}</th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in t.rows %}
+              <tr>
+                {% for col in t.columns %}
+                  <td>{% if row[col] is not none %}{{ row[col] }}{% else %}<span class="muted">—</span>{% endif %}</td>
+                {% endfor %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="muted">No rows.</p>
+    {% endif %}
+  {% endfor %}
+{% endblock %}

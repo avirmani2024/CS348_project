@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Report{% endblock %}
+{% block body %}
+  <h1>Event report</h1>
+  <p class="muted">Requirement 2: filter by date range (required), optional venue and category. Venues and categories are loaded from the database (not hard-coded). Use this page before and after changing events in the demo to show different results.</p>
+
+  <form method="get" action="{{ url_for('report') }}">
+    <div class="row">
+      <div><label for="start_date">Start date</label><input id="start_date" name="start_date" type="date" value="{{ filters.start_date }}"></div>
+      <div><label for="end_date">End date</label><input id="end_date" name="end_date" type="date" value="{{ filters.end_date }}"></div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="venue_id">Venue (from DB)</label>
+        <select id="venue_id" name="venue_id">
+          <option value="">All venues</option>
+          {% for v in venues %}
+            <option value="{{ v['id'] }}" {% if filters.venue_id == (v['id']|string) %}selected{% endif %}>{{ v['name'] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="category_id">Category (from DB)</label>
+        <select id="category_id" name="category_id">
+          <option value="">All categories</option>
+          {% for c in categories %}
+            <option value="{{ c['id'] }}" {% if filters.category_id == (c['id']|string) %}selected{% endif %}>{{ c['name'] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div style="align-self:flex-end;">
+        <button type="submit">Run report</button>
+      </div>
+    </div>
+  </form>
+
+  {% if stats %}
+    <h2>Summary statistics</h2>
+    <div class="stats">
+      <div class="stat"><span>Matching events</span><strong>{{ stats.count }}</strong></div>
+      <div class="stat"><span>Avg duration (min)</span><strong>{{ stats.avg_duration if stats.avg_duration is not none else '—' }}</strong></div>
+      <div class="stat"><span>Avg organizers / event</span><strong>{{ stats.avg_organizers if stats.avg_organizers is not none else '—' }}</strong></div>
+    </div>
+  {% endif %}
+
+  {% if filters.start_date and filters.end_date %}
+    <h2>Rows</h2>
+    {% if rows %}
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Title</th>
+            <th>Venue</th>
+            <th>Category</th>
+            <th>Minutes</th>
+            <th># Organizers</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+            <tr>
+              <td>{{ r['event_date'] }}</td>
+              <td>{{ r['title'] }}</td>
+              <td>{{ r['venue_name'] }}</td>
+              <td>{{ r['category_name'] }}</td>
+              <td>{{ r['duration_minutes'] }}</td>
+              <td>{{ r['organizer_count'] }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No events in this range (try widening dates or clearing filters).</p>
+    {% endif %}
+  {% else %}
+    <p class="muted">Pick a start and end date, then run the report.</p>
+  {% endif %}
+
+  <h2>For your demo (Stage 2 point c)</h2>
+  <p class="muted">Show the SQL that fills the venue/category lists — in <code>app.py</code>, function <code>report()</code>:</p>
+  <pre style="background:var(--surface);padding:1rem;border-radius:8px;overflow:auto;font-size:0.85rem;">SELECT id, name FROM venues ORDER BY name;
+SELECT id, name FROM categories ORDER BY name;</pre>
+{% endblock %}

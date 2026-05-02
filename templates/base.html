@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Community Events{% endblock %}</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a2332;
+      --text: #e7ecf3;
+      --muted: #8b9aab;
+      --accent: #3d9cf0;
+      --accent-dim: #2b7bc4;
+      --danger: #e85d6c;
+      --ok: #3ecf8e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      background: var(--surface);
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid #2a3545;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    header strong { font-size: 1.05rem; }
+    nav { display: flex; gap: 1rem; }
+    main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+    .flash {
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      background: #2a3545;
+      margin-bottom: 1rem;
+      border-left: 4px solid var(--accent);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.55rem 0.65rem; border-bottom: 1px solid #2a3545; }
+    th { color: var(--muted); font-weight: 600; }
+    label { display: block; margin: 0.35rem 0 0.15rem; color: var(--muted); font-size: 0.88rem; }
+    input, select, textarea {
+      width: 100%;
+      max-width: 28rem;
+      padding: 0.45rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid #3d4d63;
+      background: #121a26;
+      color: var(--text);
+    }
+    textarea { min-height: 4rem; max-width: 100%; }
+    button, .btn {
+      display: inline-block;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    button:hover, .btn:hover { background: var(--accent-dim); text-decoration: none; }
+    .btn-danger { background: var(--danger); }
+    .btn-danger:hover { filter: brightness(1.08); }
+    .row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end; margin-bottom: 0.75rem; }
+    .row > div { flex: 1; min-width: 140px; }
+    .checks { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 0.25rem; max-width: 100%; }
+    .checks label { display: flex; align-items: center; gap: 0.35rem; width: auto; color: var(--text); }
+    .checks input { width: auto; max-width: none; }
+    .stats { display: flex; gap: 1.5rem; flex-wrap: wrap; margin: 1rem 0; }
+    .stat { background: var(--surface); padding: 0.75rem 1rem; border-radius: 8px; min-width: 8rem; }
+    .stat span { display: block; color: var(--muted); font-size: 0.8rem; }
+    h1 { font-size: 1.45rem; margin: 0 0 1rem; }
+    h2 { font-size: 1.1rem; color: var(--muted); margin: 1.5rem 0 0.75rem; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header>
+    <strong>Community Event Scheduler</strong>
+    <nav>
+      <a href="{{ url_for('hello') }}">Home</a>
+      <a href="{{ url_for('events_list') }}">Events (CRUD)</a>
+      <a href="{{ url_for('report') }}">Report</a>
+      <a href="{{ url_for('database_view') }}">Database</a>
+    </nav>
+  </header>
+  <main>
+    {% for message in get_flashed_messages() %}
+      <div class="flash">{{ message }}</div>
+    {% endfor %}
+    {% block body %}{% endblock %}
+  </main>
+</body>
+</html>

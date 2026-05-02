@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Hello — CS348{% endblock %}
+{% block body %}
+  <h1>Hello, CS348</h1>
+  <p class="muted">Stage 1: Flask is running. Server date: <strong>{{ today }}</strong></p>
+  <p>This is a small <strong>Community Event Scheduler</strong>: volunteer organizers, venues, and categories live in the database. Use the nav links to manage events and run the filtered report (Stage 2 requirements).</p>
+  <p><a class="btn" href="{{ url_for('events_list') }}">Go to Events</a></p>
+{% endblock %}

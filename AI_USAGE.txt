@@ -1,0 +1,17 @@
+AI Usage (CS348 disclosure — discuss in your recorded demos per course policy)
+
+Tools used:
+- Cursor AI assistant
+- ChatGPT
+
+Tasks the AI assisted with:
+- Brainstorming and refining project structure for a community events app.
+- Drafting and improving Flask + SQLite code (schema, CRUD routes, report query, templates).
+- Reviewing code for security and Stage 3 coverage (SQL injection, indexes, transactions).
+
+How I verified or modified the output:
+- Ran the app locally with `python app.py` and manually tested `/events` and `/report`.
+- Verified create, update, and delete operations changed database state as expected.
+- Confirmed filtered reports change after data updates.
+- Reviewed all SQL paths to ensure user input is passed via parameterized queries (`?` placeholders).
+- Added explicit transaction handling for multi-step writes and verified rollback/commit behavior in code.

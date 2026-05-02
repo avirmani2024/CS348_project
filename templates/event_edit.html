@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Edit event{% endblock %}
+{% block body %}
+  <h1>Edit event</h1>
+  <p><a href="{{ url_for('events_list') }}">← Back to list</a></p>
+  <form method="post">
+    <div class="row">
+      <div><label for="title">Title</label><input id="title" name="title" value="{{ event['title'] }}" required></div>
+      <div><label for="event_date">Date</label><input id="event_date" name="event_date" type="date" value="{{ event['event_date'] }}" required></div>
+      <div><label for="duration_minutes">Duration (minutes)</label><input id="duration_minutes" name="duration_minutes" type="number" value="{{ event['duration_minutes'] }}" min="15" step="15"></div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="venue_id">Venue</label>
+        <select id="venue_id" name="venue_id" required>
+          {% for v in venues %}
+            <option value="{{ v['id'] }}" {% if v['id'] == event['venue_id'] %}selected{% endif %}>{{ v['name'] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="category_id">Category</label>
+        <select id="category_id" name="category_id" required>
+          {% for c in categories %}
+            <option value="{{ c['id'] }}" {% if c['id'] == event['category_id'] %}selected{% endif %}>{{ c['name'] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="2">{{ event['description'] or '' }}</textarea>
+    <div style="margin-top:0.75rem;">
+      <span class="muted" style="display:block;margin-bottom:0.35rem;">Organizers</span>
+      <div class="checks">
+        {% for vol in volunteers %}
+          <label>
+            <input type="checkbox" name="organizer_ids" value="{{ vol['id'] }}"
+              {% if vol['id'] in selected_organizers %}checked{% endif %}>
+            {{ vol['name'] }}
+          </label>
+        {% endfor %}
+      </div>
+    </div>
+    <p><button type="submit">Save changes</button></p>
+  </form>
+{% endblock %}
